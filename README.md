@@ -1,22 +1,24 @@
-# Shirt Size Estimator from Webcam (Computer Vision Prototype)
+# Webcam-Based Shirt Size Suggestion
 
-A Python/OpenCV prototype that uses MediaPipe Pose landmarks from a live webcam feed. It estimates visible shoulder breadth by scaling the pixel distance between shoulder landmarks against the person's entered height, then maps that estimate to a configurable demo size label.
+A Python computer-vision prototype that uses a webcam, OpenCV, and MediaPipe Pose to detect body landmarks, estimate visible shoulder breadth relative to user-provided height, and display a configurable demo shirt-size label.
 
-## Important limitation
+> **Prototype limitation:** A front-facing RGB camera cannot measure body depth or chest circumference. This is an educational rough suggestion, not a validated clothing fit measurement. Size thresholds are placeholders and vary by brand.
 
-A single front-facing RGB camera cannot see body depth and therefore cannot accurately measure chest circumference. This project is an educational prototype and its size output is only a rough visual suggestion. The included shoulder thresholds are placeholders, not a recognized clothing standard. For a useful product, calibrate them against a specific brand's chart and evaluate with consented, measured data across people, camera positions, clothing, and lighting. A depth camera or multiple calibrated views would be needed for better body measurements.
+## Features
+
+- Live webcam capture with OpenCV
+- Pose landmark detection with MediaPipe Pose
+- Shoulder-span estimate scaled using entered height
+- Configurable demo size thresholds
+- Live preview with detected pose landmarks
 
 ## Requirements
 
-- 64-bit Python 3.10 or 3.11 recommended
-- A webcam
-- Windows, macOS, or Linux desktop environment
+- Python 3.10 or 3.11 (64-bit recommended)
+- Webcam
+- Windows, macOS, or Linux desktop
 
-## Setup
-
-Open a terminal in this project directory and create a virtual environment:
-
-### Windows PowerShell
+## Setup (Windows PowerShell)
 
 ```powershell
 py -3.10 -m venv .venv
@@ -25,51 +27,25 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### macOS/Linux
-
-```bash
-python3.10 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
 ## Run
 
-Use your height in centimeters:
-
-```bash
+```powershell
 python main.py --height-cm 170
 ```
 
-If your computer has more than one camera, choose an index:
-
-```bash
-python main.py --height-cm 170 --camera 1
-```
-
-Stand facing the camera far enough away to keep your head and both ankles visible. Keep your arms slightly away from your body so pose landmarks are easier to detect. Press **Q** in the preview window to exit.
+If needed, choose another camera index: `python main.py --height-cm 170 --camera 1`. Keep your head and ankles visible, stand facing the camera, and press **Q** to exit.
 
 ## How it works
 
-1. OpenCV reads webcam frames and mirrors them for the preview.
-2. MediaPipe Pose locates body landmarks, including the shoulders, nose, and ankles.
-3. The program estimates pixel shoulder span and visible head-to-ankle pixel height.
-4. It converts shoulder span to an approximate centimeter value using the height you entered.
-5. `recommend_size()` maps that estimate through editable demo thresholds in `main.py`.
+1. OpenCV reads and mirrors webcam frames.
+2. MediaPipe Pose detects body landmarks.
+3. The program estimates shoulder span relative to visible nose-to-ankle span and scales the ratio using entered height.
+4. Configurable thresholds map the estimate to a demo size label.
 
-## Adjusting the demo thresholds
-
-Edit `SIZE_THRESHOLDS_CM` near the top of `main.py`. The number is the upper shoulder-width boundary for each label. Use measurements from a chosen clothing brand's chart and real evaluation data; different brands use different size definitions.
+Edit `SIZE_THRESHOLDS_CM` near the top of `main.py` to change demo boundaries. A practical sizing system needs calibration against a specific brand chart and evaluation with consented measurements across people, camera positions, clothing, and lighting. Depth data or multiple calibrated views would provide more complete measurements.
 
 ## Resume bullet
 
-**Built a real-time Python computer-vision prototype using OpenCV and MediaPipe Pose to detect body landmarks from webcam video, estimate shoulder breadth from user height, and display a configurable shirt-size suggestion.**
+Built a real-time Python computer-vision prototype using OpenCV and MediaPipe Pose to detect body landmarks from webcam video, estimate shoulder breadth relative to user-provided height, and display a configurable shirt-size suggestion.
 
-Describe it as an experimental size suggestion prototype, since the front-camera estimate is not a direct chest measurement.
-
-## Repository contents
-
-- `main.py` — webcam pose detection and size suggestion
-- `requirements.txt` — Python dependencies
-- `README.md` — setup, usage, limitations, and project explanation
+For a project report, presentation outline, interview explanation, and additional resume versions, see [`PROJECT_GUIDE.md`](PROJECT_GUIDE.md).
